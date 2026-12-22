@@ -29,13 +29,14 @@ Out of sample evaluation on the held out test set:
 
 | Model | Test R2 | Test RMSE |
 | :--- | :---: | :---: |
-| Standalone Random Forest | 0.8884 | 3,824.83 |
+| Standalone Random Forest | 0.8885 | 3,823.55 |
 | Linear Regression | 0.8141 | 4,936.38 |
-| OOF RF + Linear Hybrid | 0.9002 | 3,617.37 |
+| OOF RF + Linear Hybrid (All Features) | 0.9002 | 3,616.49 |
+| OOF RF + Linear Hybrid (Reduced: excl. `children`, `is_male`) | 0.9014 | 3,595.91 |
 
 ### Key Findings
 
-* **Strongest Overall Accuracy**: The OOF RF + Linear Hybrid model achieves the best test performance with a Test R2 of **0.9002** and Test RMSE of **3,617.37**, edging out the standalone Random Forest and substantially improving upon baseline Linear Regression.
+* **Strongest Overall Accuracy**: The OOF RF + Linear Hybrid model achieves the best test performance with a Test R2 of **0.9002** and Test RMSE of **3,616.49**, edging out the standalone Random Forest and substantially improving upon baseline Linear Regression.
 * **Key Drivers & Feature Importance**: Smoking, age, and BMI consistently stand out as major drivers of medical insurance charges across models, while permutation importance shows `rf_oof_pred` carries the largest impact on test RMSE followed by `is_smoker`, with `children` and `is_male` contributing negligible gains.
-* **Dropping Weak Predictors**: Dropping `children` and `is_male` maintains strong test performance (Test R2 of **0.9013** and Test RMSE of **3,596.69** compared to **0.9002** and **3,617.37** with all columns kept).
+* **Dropping Weak Predictors**: Dropping `children` and `is_male` maintains strong test performance (Test R2 of **0.9014** and Test RMSE of **3,595.91** compared to **0.9002** and **3,616.49** with all columns kept).
 * **Model Architecture**: Combining out of fold Random Forest predictions with a linear second stage captures non linear patterns and interaction effects while preserving strong generalization across held out data.
